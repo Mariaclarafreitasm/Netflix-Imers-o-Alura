@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página de seleção de perfis da Netflix">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="assets/netflix_PNG19.png" alt="Logo da Netflix" class="logo">
+        <button class="theme-toggle" id="themeToggle">Modo claro</button>
+    </header>
+    <main>
+        <h1>Quem está assistindo?</h1>
+        <section class="profiles">
+            <figure class="profile">
+                <a href="catalogo/catalogo.html">
+                    <img src="assets/perfil-1.png" alt="Foto do Perfil 1">
+                </a>
+                <figcaption>Maria</figcaption>
+            </figure>
+            <figure class="profile">
+                <a href="catalogo/catalogo.html">
+                    <img src="assets/perfil-2.png" alt="Foto do Perfil 2">
+                </a>
+                <figcaption>Luis</figcaption>
+            </figure>
+            <figure class="profile">
+                <a href="catalogo/catalogo.html">
+                    <img src="assets/perfil-3.jpg" alt="Foto do Perfil 3">
+                </a>
+                <figcaption>Mariana</figcaption>
+            </figure>
+            <figure class="profile">
+                <a href="catalogo/catalogo.html">
+                    <img src="assets/perfil-4.jpg" alt="Foto do Perfil 4">
+                </a>
+                <figcaption>Carlos</figcaption>
+            </figure>
+        </section>
+    </main>
+    <footer>
+        <nav>
+            <a href="#">Gerenciar perfis</a>
+            <a href="#">Sair</a>
+        </nav>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+
+        const applyTheme = (theme) => {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeToggle.textContent = theme === 'dark' ? 'Modo claro' : 'Modo escuro';
+        };
+
+        applyTheme(currentTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(nextTheme);
+        });
+
+        // Armazenar perfil ativo no localStorage
+        const profiles = document.querySelectorAll('.profile');
+        profiles.forEach(profile => {
+            profile.addEventListener('click', (e) => {
+                const nomePerfil = profile.querySelector('figcaption').textContent;
+                const imagemPerfil = profile.querySelector('img').src;
+                
+                localStorage.setItem('perfilAtivoNome', nomePerfil);
+                localStorage.setItem('perfilAtivoImagem', imagemPerfil);
+            });
+        });
+    </script>
+    <script src="js/inter.js"></script>
+</body>
+</html>
